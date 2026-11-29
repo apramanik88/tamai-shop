@@ -8,8 +8,8 @@ var CONFIG = {
   sizes: ["২৮", "৩০", "৩২", "৩৪"],
   maxQty: 5,
   delivery: { inside: 60, outside: 120 },
-  phone: "01XXXXXXXXX",          // TODO
-  whatsapp: "8801XXXXXXXXX",     // TODO (country code, no +)
+  phone: "01539525323",          // TODO
+  whatsapp: "8801539525323",     // TODO (country code, no +)
   endpoint: "",                  // TODO: Google Apps Script web app URL
   gtmId: ""                      // TODO: e.g. "GTM-XXXXXXX"
 };
@@ -108,7 +108,7 @@ if (CONFIG.gtmId) {
 }
 
 /* Contact links + phone display */
-document.querySelectorAll("[data-tel]").forEach(function (a) { a.href = "tel:" + CONFIG.phone; });
+document.querySelectorAll("[data-tel]").forEach(function (a) { a.href = "tel:+880" + CONFIG.phone.replace(/^0/, ""); });
 document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + CONFIG.whatsapp; });
 document.querySelectorAll("[data-phone-text]").forEach(function (el) { el.textContent = CONFIG.phone; });
 
