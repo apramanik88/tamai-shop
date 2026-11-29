@@ -1,8 +1,8 @@
 /* Tamai Shop v2 — Live Shopping screenshot layout, Tamai branding.
-   Tokens: Navy #101820, Orange #F36324, White, Warm tint #FFF6E9, Grey text #5F6670. */
+   Tokens: Navy #101820, Orange #F36324, White, Page #fdfdfd, Grey text #5F6670. v3.1: Live Shopping near-white background. */
 :root{
-  --navy:#101820; --orange:#F36324; --white:#fff; --tint:#FFF6E9; --grey:#5F6670;
-  --line:#EDE3D3; --page:#FFF9F1; --radius:14px; --shadow:0 6px 24px rgba(16,24,32,.08);
+  --navy:#101820; --orange:#F36324; --white:#fff; --tint:#fdfdfd; --grey:#5F6670;
+  --line:#EDE3D3; --page:#fdfdfd; --radius:14px; --shadow:0 6px 24px rgba(16,24,32,.08);
   box-sizing:border-box;
 }
 *{box-sizing:inherit}
@@ -46,7 +46,7 @@ header.top .w{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap
 .menu-btn{display:none;background:none;border:1.5px solid var(--navy);border-radius:10px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
 
 /* ---- Second nav (screenshot row 2) ---- */
-nav.sub{background:#f6f1ea;border-bottom:1px solid var(--line)}
+nav.sub{background:#fdfdfd;border-bottom:1px solid var(--line)}
 nav.sub .w{display:flex;align-items:center;gap:0;min-height:44px;overflow-x:auto;scrollbar-width:none}
 nav.sub .w::-webkit-scrollbar{display:none}
 nav.sub a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;color:var(--navy);padding:10px 14px;white-space:nowrap}
@@ -104,7 +104,7 @@ nav.sub a .ic{font-size:14px}
 .grid .pcard .pimg{aspect-ratio:4/4.4}
 
 /* ---- Categories (screenshot) ---- */
-.cat-section{background:var(--tint);padding:36px 0 44px}
+.cat-section{background:linear-gradient(180deg,#fffefc 0%,#fffbf8 35%,#fffaf7 65%,#fff9f4 85%,#fff8f3 100%);padding:36px 0 44px}
 .cat-section .explore{text-align:center;color:var(--orange);font-size:12px;letter-spacing:.3em;font-weight:700;text-transform:uppercase}
 .cat-section h2{text-align:center;font-size:26px;margin:4px 0 6px}
 .cat-section .rule{width:56px;height:4px;background:var(--orange);border-radius:99px;margin:0 auto 22px}
@@ -308,3 +308,15 @@ footer.site .copy a{color:var(--orange)}
   .rel-grid{grid-template-columns:repeat(6,1fr)}
   .pd-info h1{font-size:26px}
 }
+
+/* ---- v3.1: Live Shopping near-white backgrounds ---- */
+.new-arrivals{background:#f5f5f5}
+.new-arrivals .shop-card-wrap{background:#f5f5f5;border-color:#ececec}
+.winter-sec{background:#fdfdfd}
+/* ---- v3.1: product-page buy-box spacing ---- */
+.pd-info .pd-label{margin:16px 0 8px}
+.pd-info .swatches{margin:10px 0 2px}
+.pd-info .qty{margin-bottom:20px}
+.pd-info #pdpOrder{margin-top:0}
+.pd-info #pdpOrder + .btn{margin-top:16px}
+.pd-info .pd-socials{margin-top:18px}

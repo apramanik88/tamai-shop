@@ -62,7 +62,7 @@ function variantById(id) { for (var i = 0; i < VARIANTS.length; i++) if (VARIANT
 /* Trouser illustration (inline SVG, coloured by variant) */
 function trouserSVG(hex, label) {
   return '<svg viewBox="0 0 200 220" role="img" aria-label="' + label + '" style="color:' + hex + '">' +
-    '<rect x="0" y="0" width="200" height="220" fill="#FFF6E9"/>' +
+    '<rect x="0" y="0" width="200" height="220" fill="#ffffff"/>' +
     '<path d="M42 22h116v16H42z" fill="currentColor"/>' +
     '<path d="M42 38h116l-6 168a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4l-8-104-8 104a4 4 0 0 1-4 4H56a4 4 0 0 1-4-4z" fill="currentColor"/>' +
     '<path d="M52 44v10M148 44v10" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>' +
@@ -72,7 +72,7 @@ function trouserSVG(hex, label) {
 }
 
 /* Category illustrations — simple flat SVG icons on warm backgrounds */
-var CAT_BG = ["#FFF6E9", "#EDE7DB", "#F5EFE6", "#E8EDF2", "#F3E9DC", "#EFE9E0"];
+var CAT_BG = ["#ffffff", "#EDE7DB", "#F5EFE6", "#E8EDF2", "#F3E9DC", "#EFE9E0"];
 function catSVG(kind, label) {
   var bg = CAT_BG[(kind.length + label.length) % CAT_BG.length];
   var inner = {
