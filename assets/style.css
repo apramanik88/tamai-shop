@@ -7,7 +7,7 @@
 }
 *{box-sizing:inherit}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--navy);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:0}
+body{margin:0;background:var(--page);color:var(--navy);font-family:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:0}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 .w{max-width:1180px;margin:0 auto;padding:0 16px}
