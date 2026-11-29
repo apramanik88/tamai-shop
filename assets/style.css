@@ -242,3 +242,69 @@ footer.site .copy a{color:var(--orange)}
   .menu-btn{display:block}
   nav.sub .w{justify-content:flex-start}
 }
+
+/* ---- v3: product detail page ---- */
+.pdp{padding-top:24px}
+.crumbs{color:var(--grey);font-size:14px;margin-bottom:14px}
+.crumbs a{color:var(--orange);font-weight:700;text-decoration:none}
+.pdetail{display:grid;gap:20px;padding:18px}
+.pd-gallery{position:relative;background:var(--white)}
+.gal-main{position:relative;border:1px solid #f0ece6;border-radius:8px;overflow:hidden;aspect-ratio:4/4.4}
+.gal-view{display:none;height:100%}
+.gal-view.on{display:block}
+.gal-view svg{width:100%;height:100%}
+.gal-arrow{position:absolute;top:42%;transform:translateY(-50%);background:rgba(255,255,255,.8);color:var(--navy);border:0;width:38px;height:48px;font-size:22px;cursor:pointer;border-radius:4px;z-index:3;box-shadow:var(--shadow)}
+.gal-arrow.prev{left:10px}.gal-arrow.next{right:10px}
+.gal-thumbs{display:flex;gap:10px;margin-top:10px}
+.gal-thumb{flex:1;border:2px solid #eee;border-radius:8px;padding:4px;background:var(--white);cursor:pointer}
+.gal-thumb.on{border-color:var(--orange)}
+.gal-thumb svg{width:100%;height:auto}
+.pd-info h1{font-size:24px}
+.pd-bn{color:var(--grey);margin:0 0 4px}
+.pd-sku{color:var(--grey);font-size:14px}
+.pd-price b{color:#D6336C;font-size:30px}
+.pd-price s{color:var(--grey);margin-left:8px}
+.pd-price .badge{background:#1F9D55;color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;margin-left:6px}
+.pd-label{display:block;font-weight:700;margin:14px 0 6px}
+.colour-select{width:100%;padding:11px 12px;border:1.5px solid var(--navy);border-radius:10px;font:inherit;background:var(--white)}
+.swatches{display:flex;gap:8px;margin-top:10px}
+.swatches .sw{width:34px;height:34px;border-radius:8px;border:2px solid #ddd;cursor:pointer;display:inline-block}
+.swatches .sw.on{border-color:var(--orange);box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--orange)}
+.pd-sizes .size-btn{padding:10px 18px;border:1.5px solid var(--navy);border-radius:10px;background:var(--white);font:inherit;font-weight:700;cursor:pointer}
+.pd-sizes .size-btn.on{background:var(--navy);color:var(--white)}
+.pd-socials{margin-top:16px}
+.pd-socials a{width:34px;height:34px;border-radius:99px;border:1.5px solid #E35D8A;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none}
+.benefits{list-style:none;margin:0 0 18px;padding:14px 16px;background:#FFF0F3;border:1px solid #F6D5DE;border-radius:12px}
+.benefits li{color:#8A1F4B;font-size:14px;margin:6px 0;font-weight:600}
+.size-diagram{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.size-diagram .mini-logo{height:28px;width:auto;margin:0 auto 8px}
+.size-diagram-svg{width:100%;max-width:300px;height:auto;margin:0 auto}
+.diag-cap{font-weight:700;margin:8px 0}
+.diag-site{color:var(--grey);font-size:13px;margin:8px 0 0}
+.tabs{margin-top:22px}
+.tab-bar{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;font:inherit;font-weight:700;letter-spacing:.06em;color:var(--grey);cursor:pointer}
+.tab.on{color:#D6336C;border-bottom-color:#D6336C}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+.feat-list{margin:12px 0;padding-left:18px}
+.feat-list li{margin:7px 0}
+.tagline{text-align:center;font-weight:700;margin:20px 0 4px}
+.review{border-bottom:1px dashed var(--line);padding:12px 0}
+.review .stars{color:var(--orange);letter-spacing:.2em}
+.review .rname{color:var(--grey);font-size:14px}
+.related{margin-top:28px}
+.rel-head{font-size:22px;text-transform:uppercase;margin-bottom:16px;border-bottom:3px solid #D6336C;display:inline-block;padding-bottom:4px}
+.rel-grid{grid-template-columns:repeat(2,1fr)}
+.co-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.co-line:last-child{border-bottom:0}
+#coCard{margin-bottom:16px}
+#checkout{background:var(--tint)}
+@media (min-width:700px){
+  .rel-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1024px){
+  .pdetail{grid-template-columns:1.05fr 1fr .95fr;align-items:start}
+  .rel-grid{grid-template-columns:repeat(6,1fr)}
+  .pd-info h1{font-size:26px}
+}

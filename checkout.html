@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout – তামাই শপ</title>
+<meta name="description" content="তামাই শপ চেকআউট — ক্যাশ অন ডেলিভারি।">
+<link rel="canonical" href="https://tamaishop.pages.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="index.html" aria-label="Tamai Shop – Home"><img src="assets/img/logo-horizontal.svg" alt="Tamai Shop – Shop With Trust" width="200" height="50"></a>
+  <form class="search" data-search-form role="search"><input type="search" name="q" placeholder="Search Product...." aria-label="Search Product"><button type="submit" aria-label="Search">⌕</button></form>
+  <div class="top-actions">
+    <a class="top-btn" href="track-order.html"><span>📍</span><span class="lbl">Track Your Order</span></a>
+    <a class="top-btn" data-tel href="tel:01XXXXXXXXX"><span>📞</span><span class="lbl" data-phone-text>01XXXXXXXXX</span></a>
+    <button class="top-btn cart-top" id="cartBtn" type="button" aria-label="Cart"><span>🛒</span><span class="cart-badge cart-count">০</span></button>
+  </div>
+</div></header>
+<nav class="sub" aria-label="Main menu"><div class="w"><a href="index.html"><span class="ic">⌂</span> Home</a><span class="sep">/</span><a href="categories.html"><span class="ic">▦</span> Categories</a><span class="sep">/</span><a href="shop.html"><span class="ic">🛍</span> Shop Product</a><span class="sep">/</span><a href="best-selling.html"><span class="ic">🔥</span> Best Selling</a><span class="sep">/</span><a href="flash-sale.html"><span class="ic">⚡</span> Flash Sale</a></div></nav>
+<main>
+<section class="section"><div class="w">
+  <div class="sec-head"><p class="eyebrow">Checkout</p><h2>অর্ডার সম্পূর্ণ করুন</h2><div class="rule"></div>
+  <p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন।</p></div>
+  <div class="card" id="coCard"><h3>আপনার অর্ডার</h3><div id="coItems"><p>লোড হচ্ছে…</p></div></div>
+  <section class="section" id="checkout"><div class="w">
+  <div class="sec-head"><p class="eyebrow">Order Now</p><h2>Checkout — অর্ডার করতে ফর্মটি পূরণ করুন</h2><div class="rule"></div></div>
+  <form id="f" class="checkout" novalidate>
+    <div class="card">
+      <div class="variant-line" id="variantLine">নির্বাচিত পণ্য: প্রিমিয়াম ট্রাউজার – কালো — ৳১,২৯০</div>
+      <label for="n">আপনার নাম *</label><input id="n" name="name" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন">
+      <label for="p">মোবাইল নাম্বার *</label><input id="p" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX">
+      <label for="a">সম্পূর্ণ ঠিকানা *</label><textarea id="a" name="address" rows="3" placeholder="বাড়ি/রোড, থানা, জেলা"></textarea>
+      <label>সাইজ সিলেক্ট করুন *</label><div class="opts" id="sz"></div>
+      <label>পরিমাণ</label><div class="qty"><button type="button" id="mn" aria-label="কমান">−</button><b id="q">১</b><button type="button" id="pl" aria-label="বাড়ান">+</button></div>
+      <label>ডেলিভারি এলাকা</label>
+      <label class="radio"><input type="radio" name="area" value="inside" checked> ঢাকার ভিতরে – <span id="di"></span></label>
+      <label class="radio"><input type="radio" name="area" value="outside"> ঢাকার বাইরে – <span id="do"></span></label>
+      <label for="o">অর্ডার নোট (ঐচ্ছিক)</label><input id="o" name="note">
+      <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    </div>
+    <div class="card sum">
+      <h3>আপনার অর্ডার</h3>
+      <div><span><span id="spName">প্রিমিয়াম ট্রাউজার – কালো</span> × <span id="sq">১</span></span><span id="sp"></span></div>
+      <div><span>ডেলিভারি চার্জ</span><span id="sd"></span></div>
+      <div class="t"><span>সর্বমোট</span><span id="st"></span></div>
+      <p class="okt">পেমেন্ট: ক্যাশ অন ডেলিভারি</p>
+      <div class="err" id="er" role="alert"></div>
+      <button class="btn orange block" id="go" type="submit">অর্ডার কনফার্ম করুন</button>
+    </div>
+  </form>
+  <div class="card" id="thanks" hidden><h2>ধন্যবাদ! আপনার অর্ডার গ্রহণ করা হয়েছে ✅</h2><p>অর্ডার নম্বর: <b id="oid"></b></p><p>আমাদের প্রতিনিধি শীঘ্রই কনফার্ম করতে ফোন করবেন।</p><a class="btn orange" data-wa href="#">হোয়াটসঅ্যাপে যোগাযোগ</a></div>
+  </div></section>
+</div></section>
+</main>
+<footer class="site" id="contact"><div class="w">
+  <div class="cols">
+    <div id="about">
+      <img src="assets/img/logo-stacked-reversed.svg" alt="Tamai Shop – Shop With Trust" width="180" height="131">
+      <p><strong>SHOP WITH TRUST</strong></p>
+      <p>Tamai Shop — premium trousers, made for everyday comfort. Cash on delivery across Bangladesh.</p>
+      <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>📍 ৬৯/এ, বড়বাগ, মিরপুর-২, ঢাকা-১২১৬, বাংলাদেশ</li>
+        <li>📞 <a data-tel href="#">01XXXXXXXXX</a></li>
+        <li>💬 <a data-wa href="#">হোয়াটসঅ্যাপে যোগাযোগ</a></li>
+        <li>🕐 প্রতিদিন সকাল ৯টা – রাত ৯টা</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Services &amp; Help</h3>
+      <ul><li><a href="returns.html">Refund and Returns Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="index.html#about">About Us</a></li><li><a href="track-order.html">Contact us</a></li></ul>
+    </div>
+    <div>
+      <h3>Join Us</h3>
+      <ul><li><a href="join.html">Become Our Local Partner (LLP)</a></li><li><a href="join.html">Supplier/Vendor Registration Form</a></li><li><a href="join.html">Customer Feedback</a></li><li><a href="join.html">Careers</a></li></ul>
+      <a class="btn orange block" href="join.html" style="margin-top:12px">📍 TAMAI SHOP OUTLETS</a>
+    </div>
+  </div>
+  <p class="pay-strip">Cash on Delivery &nbsp;•&nbsp; bKash &nbsp;•&nbsp; Nagad</p>
+  <p class="copy">© Copyright 2026 Tamai Shop — সর্বস্বত্ব সংরক্ষিত।</p>
+</div></footer>
+
+<div class="overlay" id="cartOverlay" hidden></div>
+<aside class="drawer" id="cartDrawer" hidden aria-label="Your Cart">
+  <header><h2>Your Cart</h2><button type="button" class="cart-btn" id="cartClose" aria-label="Close cart">✕</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer><div class="row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
+  <p class="okt">ডেলিভারি চার্জ অর্ডার ফর্মে যোগ হবে। পেমেন্ট: ক্যাশ অন ডেলিভারি।</p>
+  <button type="button" class="btn orange block" id="cartCheckout">Checkout — অর্ডার করুন</button></footer>
+</aside>
+<button type="button" class="float-cart" id="floatCart" aria-label="Open cart">🛒<span class="cart-badge cart-count">০</span></button>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>

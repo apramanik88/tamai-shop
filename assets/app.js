@@ -117,7 +117,13 @@ var P = new URLSearchParams(location.search), attr = {};
 ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
   var v = P.get(k) || store("a_" + k); if (v) { store("a_" + k, v); attr[k] = v; }
 });
-function item() { return [{ item_id: CONFIG.sku + "-" + selectedVariant.id, item_name: selectedVariant.name, price: CONFIG.price, quantity: qty }]; }
+function item() {
+  if (window.__co && window.__co.length) return window.__co.map(function (i) {
+    return { item_id: CONFIG.sku + "-" + i.variantId, item_name: variantById(i.variantId).name, price: CONFIG.price, quantity: i.qty };
+  });
+  return [{ item_id: CONFIG.sku + "-" + selectedVariant.id, item_name: selectedVariant.name, price: CONFIG.price, quantity: qty }];
+}
+var _pb = document.body && document.body.getAttribute("data-product"); if (_pb) selectedVariant = variantById(_pb);
 dl.push({ event: "view_item", ecommerce: { currency: CONFIG.currency, value: CONFIG.price, items: item() } });
 
 /* ---- Screenshot product card ---- */
@@ -126,11 +132,11 @@ function cardHTML(v, opts) {
   var price = opts.price !== undefined ? opts.price : CONFIG.price;
   var flag = opts.flag ? '<span class="sale-flag">' + opts.flag + "</span>" : "";
   return '<article class="pcard" data-variant="' + v.id + '">' +
-    '<div class="pimg">' + flag + '<div class="pvis">' + trouserSVG(v.hex, v.name) + "</div>" +
+    '<div class="pimg">' + flag + '<a class="pvis" href="product-' + v.id + '.html">' + trouserSVG(v.hex, v.name) + "</a>" +
     '<button type="button" class="add-mini" data-add="' + v.id + '" aria-label="কার্টে যোগ করুন">+</button>' +
     '<span class="price-pill"><b>' + M(price) + "</b><s>" + M(CONFIG.oldPrice) + "</s></span></div>" +
     '<p class="pname">' + v.name + "</p>" +
-    '<button type="button" class="order-btn" data-order="' + v.id + '">🛒 অর্ডার করুন</button>' +
+    '<a class="order-btn" href="product-' + v.id + '.html">🛒 অর্ডার করুন</a>' +
     "</article>";
 }
 function renderGrids() {
@@ -254,11 +260,11 @@ function selectVariant(id, scrollToOrder) {
   document.querySelectorAll(".swatches .sw").forEach(function (b) {
     b.classList.toggle("on", b.getAttribute("data-variant") === selectedVariant.id);
   });
-  if (scrollToOrder) { var o = $("order"); if (o) o.scrollIntoView({ behavior: "smooth" }); start(); }
+  if (scrollToOrder) { location.href = "checkout.html"; }
 }
 document.addEventListener("click", function (e) {
   var ob = e.target.closest("[data-order]");
-  if (ob) { selectVariant(ob.getAttribute("data-order"), true); return; }
+  if (ob) { location.href = "product-" + ob.getAttribute("data-order") + ".html"; return; }
   var ab = e.target.closest("[data-add]");
   if (ab) { addToCart(ab.getAttribute("data-add")); return; }
   if (e.target.closest("#heroAdd")) { addToCart(selectedVariant.id); return; }
@@ -306,8 +312,7 @@ document.addEventListener("click", function (e) {
   if (rm) { cart.splice(+rm.getAttribute("data-rm"), 1); saveCart(); renderCart(); return; }
   if (e.target.closest("#cartCheckout")) {
     closeCart();
-    if (cart.length) selectVariant(cart[0].variantId, true);
-    else { var o = $("order"); if (o) o.scrollIntoView({ behavior: "smooth" }); else location.href = "index.html#order"; }
+    location.href = "checkout.html";
   }
   if (e.target.closest("#toTop")) { window.scrollTo({ top: 0, behavior: "smooth" }); }
 });
@@ -334,70 +339,167 @@ window.addEventListener("scroll", function () {
   });
 })();
 
-/* ---- Order form (v1 logic, extended for variant) ---- */
+
+/* ---- v3: product detail page (gallery, tabs, size/qty, order link, related) ---- */
+(function () {
+  var body = document.body;
+  var pid = body ? body.getAttribute("data-product") : null;
+  if (!pid) return;
+  var v = variantById(pid);
+  selectedVariant = v;
+  var views = ["front", "side", "fabric"], vi = 0;
+  function showView(i) {
+    vi = (i + views.length) % views.length;
+    document.querySelectorAll(".gal-view").forEach(function (el, j) { el.classList.toggle("on", j === vi); });
+    document.querySelectorAll(".gal-thumb").forEach(function (el, j) { el.classList.toggle("on", j === vi); });
+  }
+  var pv = $("galPrev"), nx = $("galNext");
+  if (pv) pv.addEventListener("click", function () { showView(vi - 1); });
+  if (nx) nx.addEventListener("click", function () { showView(vi + 1); });
+  document.querySelectorAll(".gal-thumb").forEach(function (t, i) {
+    t.addEventListener("click", function () { showView(i); });
+  });
+  // tabs
+  document.querySelectorAll(".tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      document.querySelectorAll(".tab-pane").forEach(function (p) {
+        p.classList.toggle("on", p.id === "tab-" + btn.getAttribute("data-tab"));
+      });
+    });
+  });
+  // colour dropdown -> other product page
+  var cs = $("colourSelect");
+  if (cs) cs.addEventListener("change", function () { location.href = cs.value; });
+  // size + qty -> checkout link
+  var pq = 1, psize = "৩২";
+  function updOrder() {
+    var a = $("pdpOrder");
+    if (a) a.href = "checkout.html?product=" + pid + "&size=" + encodeURIComponent(psize) + "&qty=" + pq;
+  }
+  document.querySelectorAll("#pdpSizes .size-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#pdpSizes .size-btn").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); psize = b.getAttribute("data-size"); updOrder();
+    });
+  });
+  var mn = $("pdpMn"), pl = $("pdpPl"), qEl = $("pdpQ");
+  if (mn) mn.addEventListener("click", function () { pq = Math.max(1, pq - 1); if (qEl) qEl.textContent = B(pq); updOrder(); });
+  if (pl) pl.addEventListener("click", function () { pq = Math.min(CONFIG.maxQty, pq + 1); if (qEl) qEl.textContent = B(pq); updOrder(); });
+  updOrder();
+  // related products
+  var rg = $("relatedGrid");
+  if (rg) {
+    var ids = (rg.getAttribute("data-related") || "").split(",").filter(Boolean);
+    rg.innerHTML = ids.map(function (id) { return cardHTML(variantById(id)); }).join("");
+  }
+})();
+
+/* ---- v3: checkout page (order form, moved from home) ---- */
 if ($("f")) {
-var area = function () { return document.querySelector("input[name=area]:checked").value; };
-function calc() {
-  var d = CONFIG.delivery[area()], sub = CONFIG.price * qty;
-  $("q").textContent = $("sq").textContent = B(qty);
-  $("sp").textContent = M(sub); $("sd").textContent = M(d); $("st").textContent = M(sub + d);
-  $("go").textContent = "অর্ডার কনফার্ম করুন " + M(sub + d);
-  $("di").textContent = M(CONFIG.delivery.inside); $("do").textContent = M(CONFIG.delivery.outside);
-}
-CONFIG.sizes.forEach(function (z) {
-  var b = document.createElement("button"); b.type = "button"; b.textContent = z;
-  b.onclick = function () { document.querySelectorAll("#sz button").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); size = z; start(); };
-  $("sz").appendChild(b);
-});
-$("mn").onclick = function () { qty = Math.max(1, qty - 1); calc(); };
-$("pl").onclick = function () { qty = Math.min(CONFIG.maxQty, qty + 1); calc(); };
-document.querySelectorAll("input[name=area]").forEach(function (r) { r.onchange = calc; });
-function start() {
-  if (started) return; started = true;
-  dl.push({ event: "begin_checkout", ecommerce: { currency: CONFIG.currency, value: CONFIG.price * qty, items: item() } });
-}
-$("f").addEventListener("focusin", start);
-if ("IntersectionObserver" in window && $("sticky") && $("order")) {
-  new IntersectionObserver(function (e) { $("sticky").classList.toggle("off", e[0].isIntersecting); }).observe($("order"));
-}
-function normPhone(v) { v = v.replace(/\D/g, ""); if (v.indexOf("880") === 0) v = v.slice(2); if (v[0] !== "0") v = "0" + v; return v; }
-function sha256(t) {
-  if (!window.crypto || !crypto.subtle) return Promise.resolve("");
-  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
-    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+(function () {
+  var params = new URLSearchParams(location.search);
+  var cartItems = [];
+  try { cartItems = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); if (!Array.isArray(cartItems)) cartItems = []; } catch (e) { cartItems = []; }
+  var __co = [];
+  if (cartItems.length) __co = cartItems.map(function (i) {
+    return { variantId: i.variantId, size: i.size || "৩২", qty: Math.max(1, Math.min(CONFIG.maxQty, i.qty || 1)) };
   });
-}
-$("f").onsubmit = function (e) {
-  e.preventDefault();
-  var ph = normPhone($("p").value), m = "";
-  if ($("hp").value) return;
-  if ($("n").value.trim().length < 2) m = "আপনার নাম লিখুন।";
-  else if (!/^01[3-9]\d{8}$/.test(ph)) m = "সঠিক মোবাইল নাম্বার দিন (১১ ডিজিট)।";
-  else if ($("a").value.trim().length < 10) m = "সম্পূর্ণ ঠিকানা লিখুন।";
-  else if (!size) m = "সাইজ সিলেক্ট করুন।";
-  else if (store("last_" + ph) && Date.now() - +store("last_" + ph) < 600000) m = "এই নাম্বার থেকে একটু আগেই অর্ডার করা হয়েছে। প্রয়োজনে আমাদের কল করুন।";
-  $("er").textContent = m; if (m) return;
-  var go = $("go"); go.disabled = true; go.textContent = "অর্ডার হচ্ছে…";
-  var d = CONFIG.delivery[area()], total = CONFIG.price * qty + d, id = "TM" + Date.now().toString(36).toUpperCase(), eid = uid();
-  var order = Object.assign({
-    order_id: id, event_id: eid, name: $("n").value.trim(), phone: ph, address: $("a").value.trim(),
-    size: size, qty: qty, unit_price: CONFIG.price, delivery_area: area(), delivery_charge: d, total: total,
-    note: $("o").value.trim(), product: selectedVariant.name, variant: selectedVariant.id, colour: selectedVariant.colour,
-    sku: CONFIG.sku + "-" + selectedVariant.id, page: location.href.split("?")[0], ua: navigator.userAgent
-  }, attr);
-  var send = CONFIG.endpoint
-    ? fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) })
-    : (console.warn("CONFIG.endpoint is empty – order NOT saved:", order), Promise.resolve());
-  send.then(function () { return sha256("+88" + ph); }).then(function (h) {
-    store("last_" + ph, String(Date.now()));
-    dl.push({ event: "purchase", event_id: eid, user_data: { sha256_phone_number: h },
-      ecommerce: { transaction_id: id, currency: CONFIG.currency, value: total, shipping: d, items: item() } });
-    $("f").hidden = true; $("oid").textContent = id; $("thanks").hidden = false;
-    history.replaceState(null, "", "#thank-you"); $("thanks").scrollIntoView({ behavior: "smooth" });
-  }).catch(function () {
-    go.disabled = false; calc(); $("er").textContent = "দুঃখিত, অর্ডার জমা হয়নি। আবার চেষ্টা করুন বা আমাদের কল করুন।";
+  else if (params.get("product")) __co = [{
+    variantId: params.get("product"),
+    size: params.get("size") || "৩২",
+    qty: Math.max(1, Math.min(CONFIG.maxQty, parseInt(params.get("qty") || "1", 10) || 1))
+  }];
+  else __co = [{ variantId: "black", size: "৩২", qty: 1 }];
+  window.__co = __co;
+  selectedVariant = variantById(__co[0].variantId);
+  size = __co[0].size; qty = __co[0].qty;
+
+  function renderCo() {
+    var box = $("coItems"); if (!box) return;
+    box.innerHTML = __co.map(function (i) {
+      var vv = variantById(i.variantId);
+      return '<div class="co-line"><span>' + vv.name + ' — সাইজ ' + i.size + ' × ' + B(i.qty) +
+        '</span><span>' + M(CONFIG.price * i.qty) + '</span></div>';
+    }).join("") +
+    '<p class="note" style="margin:10px 0 0">কার্ট থেকে এসেছেন? নিচের ফর্মে প্রথম পণ্যের সাইজ/পরিমাণ দেখাচ্ছে — বাকি পণ্যগুলোও এই অর্ডারে অন্তর্ভুক্ত।</p>';
+  }
+  renderCo();
+
+  var area = function () { return document.querySelector("input[name=area]:checked").value; };
+  function calc() {
+    var sub = 0, tq = 0;
+    __co.forEach(function (i) { sub += CONFIG.price * i.qty; tq += i.qty; });
+    var d = CONFIG.delivery[area()];
+    var spn = $("spName");
+    if (spn) spn.textContent = __co.length === 1 ? variantById(__co[0].variantId).name : "কার্টের পণ্য (" + B(__co.length) + "টি)";
+    $("q").textContent = $("sq").textContent = B(tq);
+    $("sp").textContent = M(sub); $("sd").textContent = M(d); $("st").textContent = M(sub + d);
+    $("go").textContent = "অর্ডার কনফার্ম করুন " + M(sub + d);
+    $("di").textContent = M(CONFIG.delivery.inside); $("do").textContent = M(CONFIG.delivery.outside);
+  }
+  CONFIG.sizes.forEach(function (z) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = z;
+    if (z === size) b.classList.add("on");
+    b.onclick = function () {
+      document.querySelectorAll("#sz button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); size = z; __co[0].size = z; renderCo(); start();
+    };
+    $("sz").appendChild(b);
   });
-};
-selectVariant(VARIANTS[0].id, false);
-calc();
+  $("mn").onclick = function () { qty = Math.max(1, qty - 1); __co[0].qty = qty; renderCo(); calc(); };
+  $("pl").onclick = function () { qty = Math.min(CONFIG.maxQty, qty + 1); __co[0].qty = qty; renderCo(); calc(); };
+  document.querySelectorAll("input[name=area]").forEach(function (r) { r.onchange = calc; });
+  function start() {
+    if (started) return; started = true;
+    dl.push({ event: "begin_checkout", ecommerce: { currency: CONFIG.currency, value: CONFIG.price * qty, items: item() } });
+  }
+  $("f").addEventListener("focusin", start);
+  function normPhone(v) { v = v.replace(/\D/g, ""); if (v.indexOf("880") === 0) v = v.slice(2); if (v[0] !== "0") v = "0" + v; return v; }
+  function sha256(t) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve("");
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+  $("f").onsubmit = function (e) {
+    e.preventDefault();
+    var ph = normPhone($("p").value), m = "";
+    if ($("hp").value) return;
+    if ($("n").value.trim().length < 2) m = "আপনার নাম লিখুন।";
+    else if (!/^01[3-9]\d{8}$/.test(ph)) m = "সঠিক মোবাইল নাম্বার দিন (১১ ডিজিট)।";
+    else if ($("a").value.trim().length < 10) m = "সম্পূর্ণ ঠিকানা লিখুন।";
+    else if (!size) m = "সাইজ সিলেক্ট করুন।";
+    else if (store("last_" + ph) && Date.now() - +store("last_" + ph) < 600000) m = "এই নাম্বার থেকে একটু আগেই অর্ডার করা হয়েছে। প্রয়োজনে আমাদের কল করুন।";
+    $("er").textContent = m; if (m) return;
+    var go = $("go"); go.disabled = true; go.textContent = "অর্ডার হচ্ছে…";
+    var sub = 0, tq = 0;
+    __co.forEach(function (i) { sub += CONFIG.price * i.qty; tq += i.qty; });
+    var d = CONFIG.delivery[area()], total = sub + d, id = "TM" + Date.now().toString(36).toUpperCase(), eid = uid();
+    var names = __co.map(function (i) { return variantById(i.variantId).name; }).join(" + ");
+    var skus = __co.map(function (i) { return CONFIG.sku + "-" + i.variantId; }).join(",");
+    var order = Object.assign({
+      order_id: id, event_id: eid, name: $("n").value.trim(), phone: ph, address: $("a").value.trim(),
+      size: __co.length === 1 ? __co[0].size : "মিশ্র", qty: tq, unit_price: CONFIG.price, delivery_area: area(), delivery_charge: d, total: total,
+      note: $("o").value.trim(), product: names, items: __co, sku: skus, page: location.href.split("?")[0], ua: navigator.userAgent
+    }, attr);
+    var send = CONFIG.endpoint
+      ? fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) })
+      : (console.warn("CONFIG.endpoint is empty – order NOT saved:", order), Promise.resolve());
+    send.then(function () { return sha256("+88" + ph); }).then(function (h) {
+      store("last_" + ph, String(Date.now()));
+      try { localStorage.removeItem(CART_KEY); } catch (e) {}
+      dl.push({ event: "purchase", event_id: eid, user_data: { sha256_phone_number: h },
+        ecommerce: { transaction_id: id, currency: CONFIG.currency, value: total, shipping: d, items: item() } });
+      $("f").hidden = true; var cc = $("coCard"); if (cc) cc.hidden = true;
+      $("oid").textContent = id; $("thanks").hidden = false;
+      history.replaceState(null, "", "#thank-you"); $("thanks").scrollIntoView({ behavior: "smooth" });
+    }).catch(function () {
+      go.disabled = false; calc(); $("er").textContent = "দুঃখিত, অর্ডার জমা হয়নি। আবার চেষ্টা করুন বা আমাদের কল করুন।";
+    });
+  };
+  var vl = $("variantLine");
+  if (vl) vl.textContent = "নির্বাচিত পণ্য: " + selectedVariant.name + " — " + M(CONFIG.price);
+  calc();
+})(); /* end checkout */
 } /* end if ($("f")) */
