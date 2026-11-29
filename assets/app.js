@@ -15,16 +15,39 @@ var CONFIG = {
 };
 /* ================================ */
 
-/* Variants — one base product, six colours. */
 var VARIANTS = [
-  { id: "black",    name: "প্রিমিয়াম ট্রাউজার – কালো",    colour: "কালো",    hex: "#1B1B1B", tag: "BEST SELLER", section: "new" },
-  { id: "navy",     name: "প্রিমিয়াম ট্রাউজার – নেভি ব্লু", colour: "নেভি ব্লু", hex: "#1E3A5F", tag: "",           section: "new" },
-  { id: "charcoal", name: "প্রিমিয়াম ট্রাউজার – চারকোল",  colour: "চারকোল",  hex: "#3A3F44", tag: "",           section: "new" },
-  { id: "olive",    name: "প্রিমিয়াম ট্রাউজার – অলিভ",    colour: "অলিভ",    hex: "#5A6136", tag: "WINTER",     section: "new" },
-  { id: "khaki",    name: "প্রিমিয়াম ট্রাউজার – খাকি",    colour: "খাকি",    hex: "#B8A06A", tag: "",           section: "new" },
-  { id: "grey",     name: "প্রিমিয়াম ট্রাউজার – ধূসর",    colour: "ধূসর",    hex: "#8A8F96", tag: "WINTER",     section: "new" }
+  { id: "black",    name: "প্রিমিয়াম ট্রাউজার – কালো",    colour: "কালো",    hex: "#1B1B1B", tag: "BEST SELLER" },
+  { id: "navy",     name: "প্রিমিয়াম ট্রাউজার – নেভি ব্লু", colour: "নেভি ব্লু", hex: "#1E3A5F", tag: "" },
+  { id: "charcoal", name: "প্রিমিয়াম ট্রাউজার – চারকোল",  colour: "চারকোল",  hex: "#3A3F44", tag: "" },
+  { id: "olive",    name: "প্রিমিয়াম ট্রাউজার – অলিভ",    colour: "অলিভ",    hex: "#5A6136", tag: "WINTER" },
+  { id: "khaki",    name: "প্রিমিয়াম ট্রাউজার – খাকি",    colour: "খাকি",    hex: "#B8A06A", tag: "" },
+  { id: "grey",     name: "প্রিমিয়াম ট্রাউজার – ধূসর",    colour: "ধূসর",    hex: "#8A8F96", tag: "WINTER" }
 ];
-var BEST_IDS = ["black", "olive", "navy", "grey"]; // reused in Best Sellers / Winter grid
+var BEST_IDS = ["black", "navy", "olive", "grey"];
+var WINTER_IDS = ["olive", "charcoal", "navy", "grey", "black", "khaki"];
+var FLASH_PRICE = 1090;
+
+var CATEGORIES = [
+  { id: "accessories", label: "ACCESSORIES", kind: "accessories", page: "shop.html" },
+  { id: "watch", label: "WATCH", kind: "watch", page: "shop.html" },
+  { id: "wallet", label: "WALLET", kind: "wallet", page: "shop.html" },
+  { id: "sunglass", label: "SUNGLASS", kind: "sunglass", page: "shop.html" },
+  { id: "tie", label: "TIE", kind: "tie", page: "shop.html" },
+  { id: "book", label: "BOOK", kind: "book", page: "shop.html" },
+  { id: "membership", label: "MEMBERSHIP CARD", kind: "membership", page: "shop.html" },
+  { id: "shirt", label: "SHIRT", kind: "shirt", page: "shop.html" },
+  { id: "pant", label: "PANT", kind: "pant", page: "shop.html?category=pant" },
+  { id: "panjabi", label: "PANJABI", kind: "panjabi", page: "shop.html" },
+  { id: "polo", label: "POLO", kind: "polo", page: "shop.html" },
+  { id: "tshirt", label: "T-SHIRT", kind: "tshirt", page: "shop.html" },
+  { id: "blazer", label: "BLAZER", kind: "blazer", page: "shop.html" },
+  { id: "waistcoat", label: "WAISTCOAT", kind: "waistcoat", page: "shop.html" },
+  { id: "shoe", label: "SHOE", kind: "shoe", page: "shop.html" },
+  { id: "belt", label: "BELT", kind: "belt", page: "shop.html" },
+  { id: "jacket", label: "JACKET", kind: "jacket", page: "shop.html" },
+  { id: "highneck", label: "HIGH NECK", kind: "highneck", page: "shop.html" },
+  { id: "hoodie", label: "HOODIE", kind: "hoodie", page: "shop.html" }
+];
 
 var dl = window.dataLayer = window.dataLayer || [];
 var $ = function (id) { return document.getElementById(id); };
@@ -39,12 +62,41 @@ function variantById(id) { for (var i = 0; i < VARIANTS.length; i++) if (VARIANT
 /* Trouser illustration (inline SVG, coloured by variant) */
 function trouserSVG(hex, label) {
   return '<svg viewBox="0 0 200 220" role="img" aria-label="' + label + '" style="color:' + hex + '">' +
+    '<rect x="0" y="0" width="200" height="220" fill="#FFF6E9"/>' +
     '<path d="M42 22h116v16H42z" fill="currentColor"/>' +
     '<path d="M42 38h116l-6 168a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4l-8-104-8 104a4 4 0 0 1-4 4H56a4 4 0 0 1-4-4z" fill="currentColor"/>' +
     '<path d="M52 44v10M148 44v10" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>' +
     '<path d="M100 44v56" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>' +
     '<path d="M58 60q14 4 22 0M120 60q14 4 22 0" stroke="rgba(255,255,255,.45)" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
     '<circle cx="100" cy="30" r="3" fill="#F36324"/></svg>';
+}
+
+/* Category illustrations — simple flat SVG icons on warm backgrounds */
+var CAT_BG = ["#FFF6E9", "#EDE7DB", "#F5EFE6", "#E8EDF2", "#F3E9DC", "#EFE9E0"];
+function catSVG(kind, label) {
+  var bg = CAT_BG[(kind.length + label.length) % CAT_BG.length];
+  var inner = {
+    accessories: '<rect x="60" y="80" width="80" height="55" rx="10" fill="#101820"/><path d="M75 80v-12a25 12 0 0 1 50 0v12" fill="none" stroke="#F36324" stroke-width="7"/>',
+    watch: '<circle cx="100" cy="105" r="34" fill="#101820"/><circle cx="100" cy="105" r="24" fill="#fff"/><path d="M100 105v-14M100 105h10" stroke="#F36324" stroke-width="4" stroke-linecap="round"/><rect x="88" y="58" width="24" height="18" rx="4" fill="#101820"/><rect x="88" y="134" width="24" height="18" rx="4" fill="#101820"/>',
+    wallet: '<rect x="48" y="78" width="104" height="62" rx="12" fill="#101820"/><circle cx="128" cy="109" r="9" fill="#F36324"/><rect x="60" y="92" width="34" height="8" rx="4" fill="#fff" opacity=".7"/>',
+    sunglass: '<circle cx="72" cy="105" r="24" fill="#101820"/><circle cx="128" cy="105" r="24" fill="#101820"/><path d="M96 105h8M48 100l-14-8M152 100l14-8" stroke="#F36324" stroke-width="5" stroke-linecap="round"/>',
+    tie: '<path d="M100 55l16 18-8 16-8 58-8-58-8-16z" fill="#F36324"/><rect x="90" y="48" width="20" height="12" rx="3" fill="#101820"/>',
+    book: '<rect x="62" y="55" width="76" height="100" rx="6" fill="#101820"/><rect x="72" y="70" width="56" height="8" rx="4" fill="#F36324"/><rect x="72" y="88" width="56" height="5" rx="2" fill="#fff" opacity=".8"/><rect x="72" y="102" width="40" height="5" rx="2" fill="#fff" opacity=".6"/>',
+    membership: '<rect x="45" y="75" width="110" height="62" rx="10" fill="#F36324"/><rect x="57" y="88" width="34" height="22" rx="4" fill="#FFD34D"/><rect x="57" y="118" width="60" height="6" rx="3" fill="#101820"/>',
+    shirt: '<path d="M70 70l-28 18 14 26 10-6v62h68v-62l10 6 14-26-28-18a20 14 0 0 1-30 0z" fill="#101820"/><path d="M100 88v82" stroke="#F36324" stroke-width="3"/>',
+    pant: '<path d="M70 55h60v14H70z" fill="#101820"/><path d="M70 69h60l-4 98a4 4 0 0 1-4 4h-20a4 4 0 0 1-4-4l-5-60-5 60a4 4 0 0 1-4 4H80a4 4 0 0 1-4-4z" fill="#101820"/><circle cx="100" cy="62" r="3" fill="#F36324"/>',
+    panjabi: '<path d="M72 68l-26 16 12 24 10-5v66h64v-66l10 5 12-24-26-16a18 12 0 0 1-28 0z" fill="#101820"/><path d="M100 84v20" stroke="#F36324" stroke-width="4" stroke-linecap="round"/>',
+    polo: '<path d="M70 70l-28 18 14 26 10-6v62h68v-62l10 6 14-26-28-18a20 14 0 0 1-30 0z" fill="#101820"/><circle cx="100" cy="108" r="3" fill="#F36324"/><circle cx="100" cy="124" r="3" fill="#F36324"/>',
+    tshirt: '<path d="M68 68l-30 18 14 28 12-6v64h72v-64l12 6 14-28-30-18a18 12 0 0 1-28 0z" fill="#5F6670"/>',
+    blazer: '<path d="M68 62l-22 16 12 22 8-4v74h68v-74l8 4 12-22-22-16a22 14 0 0 1-32 0z" fill="#101820"/><path d="M100 78l-14 34 14 12 14-12z" fill="#F36324"/>',
+    waistcoat: '<path d="M74 62h52l10 20-10 14v74H74v-74l-10-14z" fill="#8A6D3B"/><path d="M100 62v108" stroke="#101820" stroke-width="3"/>',
+    shoe: '<path d="M48 128c22-6 34-34 52-38 22-5 52 4 56 18 2 8-4 14-14 14H58c-8 0-12-4-10-12z" fill="#101820"/><path d="M100 96l14 12" stroke="#F36324" stroke-width="4" stroke-linecap="round"/>',
+    belt: '<circle cx="100" cy="108" r="42" fill="none" stroke="#101820" stroke-width="16"/><rect x="132" y="96" width="22" height="24" rx="4" fill="none" stroke="#F36324" stroke-width="5"/>',
+    jacket: '<path d="M68 66l-24 16 12 24 8-4v66h72v-66l8 4 12-24-24-16a20 12 0 0 1-32 0z" fill="#101820"/><path d="M100 80v88" stroke="#F36324" stroke-width="4"/>',
+    highneck: '<path d="M78 58h44v18H78z" fill="#101820"/><path d="M66 76h68l8 14-8 10v70H66v-70l-8-10z" fill="#5F6670"/>',
+    hoodie: '<path d="M100 52a26 22 0 0 1 26 22v10H74V74a26 22 0 0 1 26-22z" fill="#101820"/><path d="M70 84h60l8 12-6 12v62H68v-62l-6-12z" fill="#5F6670"/><circle cx="100" cy="98" r="4" fill="#F36324"/>'
+  }[kind] || '<circle cx="100" cy="105" r="40" fill="#101820"/>';
+  return '<svg viewBox="0 0 200 210" role="img" aria-label="' + label + '"><rect width="200" height="210" fill="' + bg + '"/>' + inner + '</svg>';
 }
 
 /* GTM (loads only if gtmId is set) */
@@ -55,42 +107,141 @@ if (CONFIG.gtmId) {
   document.head.appendChild(s);
 }
 
-/* Contact links */
+/* Contact links + phone display */
 document.querySelectorAll("[data-tel]").forEach(function (a) { a.href = "tel:" + CONFIG.phone; });
 document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + CONFIG.whatsapp; });
-
-/* Mobile nav */
-var menuBtn = $("menuBtn"), mainNav = $("mainNav");
-if (menuBtn) menuBtn.addEventListener("click", function () { mainNav.classList.toggle("open"); });
-if (mainNav) mainNav.addEventListener("click", function (e) { if (e.target.tagName === "A") mainNav.classList.remove("open"); });
+document.querySelectorAll("[data-phone-text]").forEach(function (el) { el.textContent = CONFIG.phone; });
 
 /* Attribution capture */
 var P = new URLSearchParams(location.search), attr = {};
 ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
   var v = P.get(k) || store("a_" + k); if (v) { store("a_" + k, v); attr[k] = v; }
 });
-
 function item() { return [{ item_id: CONFIG.sku + "-" + selectedVariant.id, item_name: selectedVariant.name, price: CONFIG.price, quantity: qty }]; }
 dl.push({ event: "view_item", ecommerce: { currency: CONFIG.currency, value: CONFIG.price, items: item() } });
 
-/* ---- Product grids (rendered from VARIANTS) ---- */
-function cardHTML(v, flagClass) {
-  var flag = v.tag ? '<span class="flag' + (v.tag === "WINTER" ? " winter" : "") + '">' + (v.tag === "WINTER" ? "WINTER" : "BEST SELLER") + "</span>" : "";
-  return '<article class="card" data-variant="' + v.id + '">' +
-    '<div class="pvisual">' + flag + trouserSVG(v.hex, v.name) + "</div>" +
-    '<div class="card-body"><h3>' + v.name + '</h3>' +
-    '<span class="colour"><span class="swatch-dot" style="background:' + v.hex + '"></span>রঙ: ' + v.colour + " · সাইজ ২৮–৩৪</span>" +
-    '<div class="price"><b>' + M(CONFIG.price) + "</b><s>" + M(CONFIG.oldPrice) + "</s></div>" +
-    '<button type="button" class="btn orange" data-order="' + v.id + '">অর্ডার করুন</button>' +
-    '<button type="button" class="btn white" data-add="' + v.id + '">কার্টে যোগ করুন</button>' +
-    "</div></article>";
+/* ---- Screenshot product card ---- */
+function cardHTML(v, opts) {
+  opts = opts || {};
+  var price = opts.price !== undefined ? opts.price : CONFIG.price;
+  var flag = opts.flag ? '<span class="sale-flag">' + opts.flag + "</span>" : "";
+  return '<article class="pcard" data-variant="' + v.id + '">' +
+    '<div class="pimg">' + flag + '<div class="pvis">' + trouserSVG(v.hex, v.name) + "</div>" +
+    '<button type="button" class="add-mini" data-add="' + v.id + '" aria-label="কার্টে যোগ করুন">+</button>' +
+    '<span class="price-pill"><b>' + M(price) + "</b><s>" + M(CONFIG.oldPrice) + "</s></span></div>" +
+    '<p class="pname">' + v.name + "</p>" +
+    '<button type="button" class="order-btn" data-order="' + v.id + '">🛒 অর্ডার করুন</button>' +
+    "</article>";
 }
 function renderGrids() {
-  var nw = $("newGrid"), bs = $("bestGrid");
+  var nw = $("newGrid"), wn = $("winterGrid"), bs = $("bestGrid"), sh = $("shopGrid"), fl = $("flashGrid");
   if (nw) nw.innerHTML = VARIANTS.map(function (v) { return cardHTML(v); }).join("");
+  if (wn) wn.innerHTML = WINTER_IDS.map(function (id) { return cardHTML(variantById(id)); }).join("");
   if (bs) bs.innerHTML = BEST_IDS.map(function (id) { return cardHTML(variantById(id)); }).join("");
+  if (fl) fl.innerHTML = VARIANTS.map(function (v) { return cardHTML(v, { price: FLASH_PRICE, flag: "FLASH SALE" }); }).join("");
+  if (sh) renderShop();
 }
-renderGrids();
+function renderShop() {
+  var sh = $("shopGrid"); if (!sh) return;
+  var q = (window.__shopQ || "").toLowerCase();
+  var col = window.__shopColour || "all";
+  var list = VARIANTS.filter(function (v) {
+    var okQ = !q || v.name.toLowerCase().indexOf(q) !== -1 || v.colour.indexOf(q) !== -1 || v.id.indexOf(q) !== -1;
+    var okC = col === "all" || v.id === col;
+    return okQ && okC;
+  });
+  sh.innerHTML = list.length ? list.map(function (v) { return cardHTML(v); }).join("") :
+    '<p class="notice">কোনো পণ্য পাওয়া যায়নি। অন্য রঙ বা শব্দ দিয়ে খুঁজুন।</p>';
+  var rc = $("shopCount"); if (rc) rc.textContent = B(list.length) + "টি পণ্য";
+}
+function renderCategories() {
+  var g = $("catGridFull"); if (!g) return;
+  g.innerHTML = CATEGORIES.map(function (c) {
+    return '<a class="cat-tile" href="' + c.page + '"><span class="tile-vis">' + catSVG(c.kind, c.label) + '</span><span>' + c.label + "</span></a>";
+  }).join("");
+}
+function renderHomeCats() {
+  var g = $("catGridHome"); if (!g) return;
+  g.innerHTML = CATEGORIES.map(function (c) {
+    return '<a class="cat-tile" href="' + c.page + '"><span class="tile-vis">' + catSVG(c.kind, c.label) + '</span><span>' + c.label + "</span></a>";
+  }).join("");
+}
+renderGrids(); renderCategories(); renderHomeCats();
+
+/* ---- Hero slider: 3 slides, arrows + dots + auto-advance ---- */
+(function () {
+  var track = $("heroTrack"); if (!track) return;
+  var slides = track.children.length, idx = 0, timer = null;
+  var dots = $("heroDots");
+  function go(n) {
+    idx = (n + slides) % slides;
+    track.style.transform = "translateX(-" + (idx * 100) + "%)";
+    if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === idx); });
+  }
+  function auto() { clearInterval(timer); timer = setInterval(function () { go(idx + 1); }, 5000); }
+  var pv = $("heroPrev"), nx = $("heroNext");
+  if (pv) pv.addEventListener("click", function () { go(idx - 1); auto(); });
+  if (nx) nx.addEventListener("click", function () { go(idx + 1); auto(); });
+  if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.addEventListener("click", function () { go(i); auto(); }); });
+  track.parentElement.addEventListener("mouseenter", function () { clearInterval(timer); });
+  track.parentElement.addEventListener("mouseleave", auto);
+  auto();
+})();
+
+/* ---- Carousels: arrows scroll the row ---- */
+document.querySelectorAll("[data-carousel]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var track = document.getElementById(btn.getAttribute("data-carousel"));
+    if (!track) return;
+    var step = track.clientWidth * 0.85;
+    var delta = btn.getAttribute("data-dir") === "next" ? step : -step;
+    if (track.scrollBy) track.scrollBy({ left: delta, behavior: "smooth" });
+    else track.scrollLeft += delta;
+  });
+});
+
+/* ---- Search in header ---- */
+document.querySelectorAll("[data-search-form]").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = f.querySelector("input");
+    var q = inp ? inp.value.trim() : "";
+    if (location.pathname.indexOf("shop.html") !== -1) { window.__shopQ = q; renderShop(); }
+    else location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+  });
+});
+(function () {
+  var q = new URLSearchParams(location.search).get("q");
+  if (q) { window.__shopQ = q; var si = $("shopSearch"); if (si) si.value = q; }
+  var cat = new URLSearchParams(location.search).get("category");
+  if (cat === "pant") { window.__shopColour = "all"; var n = $("shopNotice"); if (n) n.hidden = false; }
+  if (q || cat) renderShop();
+  var chips = document.querySelectorAll("[data-colour]");
+  chips.forEach(function (c) { c.addEventListener("click", function () {
+    chips.forEach(function (x) { x.classList.remove("on"); }); c.classList.add("on");
+    window.__shopColour = c.getAttribute("data-colour"); renderShop();
+  }); });
+  var si = $("shopSearch");
+  if (si) si.addEventListener("input", function () { window.__shopQ = si.value.trim(); renderShop(); });
+})();
+
+/* ---- Flash sale countdown (ends at next midnight + 1 day, stored) ---- */
+(function () {
+  var el = $("flashCountdown"); if (!el) return;
+  var end = null;
+  try { end = +localStorage.getItem("tamai-flash-end") || 0; } catch (e) {}
+  if (!end || end < Date.now()) {
+    end = Date.now() + 48 * 3600 * 1000;
+    try { localStorage.setItem("tamai-flash-end", String(end)); } catch (e) {}
+  }
+  function tick() {
+    var d = Math.max(0, end - Date.now());
+    var h = Math.floor(d / 3600000), m = Math.floor(d % 3600000 / 60000), s = Math.floor(d % 60000 / 1000);
+    var hh = Math.floor(h / 24), hr = h % 24;
+    el.innerHTML = '<span class="cd"><b>' + B(hh) + '</b>দিন</span><span class="cd"><b>' + B(hr) + '</b>ঘণ্টা</span><span class="cd"><b>' + B(m) + '</b>মিনিট</span><span class="cd"><b>' + B(s) + '</b>সেকেন্ড</span>';
+  }
+  tick(); setInterval(tick, 1000);
+})();
 
 /* ---- Variant selection ---- */
 function selectVariant(id, scrollToOrder) {
@@ -113,15 +264,13 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("#heroAdd")) { addToCart(selectedVariant.id); return; }
   var sw = e.target.closest(".swatches .sw");
   if (sw) { selectVariant(sw.getAttribute("data-variant"), false); return; }
-  var cat = e.target.closest("[data-cat]");
-  if (cat) {
-    var target = cat.getAttribute("data-cat");
-    var el = $(target); if (el) el.scrollIntoView({ behavior: "smooth" });
-  }
 });
 
-/* ---- Cart drawer ---- */
-var cart = []; // {variantId, size, qty}
+/* ---- Cart drawer — persisted in localStorage (v1 was in-memory only) ---- */
+var CART_KEY = "tamai-cart-v2";
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
 function cartCount() { var n = 0; cart.forEach(function (i) { n += i.qty; }); return n; }
 function cartTotal() { var t = 0; cart.forEach(function (i) { t += CONFIG.price * i.qty; }); return t; }
 function addToCart(variantId) {
@@ -130,11 +279,12 @@ function addToCart(variantId) {
   cart.forEach(function (i) { if (i.variantId === variantId && i.size === sz) found = i; });
   if (found) found.qty = Math.min(CONFIG.maxQty, found.qty + 1);
   else cart.push({ variantId: variantId, size: sz, qty: 1 });
-  renderCart(); openCart();
+  saveCart(); renderCart(); openCart();
   dl.push({ event: "add_to_cart", ecommerce: { currency: CONFIG.currency, value: CONFIG.price, items: [{ item_id: CONFIG.sku + "-" + variantId, item_name: variantById(variantId).name, price: CONFIG.price, quantity: 1 }] } });
 }
 function renderCart() {
-  var cc = $("cartCount"); if (cc) cc.textContent = B(cartCount());
+  var n = cartCount();
+  document.querySelectorAll(".cart-count, .cart-badge").forEach(function (el) { el.textContent = B(n); });
   var list = $("cartItems"); if (!list) return;
   if (!cart.length) { list.innerHTML = '<p class="empty">আপনার কার্ট খালি। পছন্দের ট্রাউজারটি যোগ করুন।</p>'; }
   else {
@@ -150,21 +300,41 @@ function renderCart() {
 function openCart() { var d = $("cartDrawer"), o = $("cartOverlay"); if (d) d.hidden = false; if (o) o.hidden = false; }
 function closeCart() { var d = $("cartDrawer"), o = $("cartOverlay"); if (d) d.hidden = true; if (o) o.hidden = true; }
 document.addEventListener("click", function (e) {
-  if (e.target.closest("#cartBtn")) { renderCart(); openCart(); return; }
+  if (e.target.closest("#cartBtn") || e.target.closest("#floatCart")) { renderCart(); openCart(); return; }
   if (e.target.closest("#cartClose") || e.target.id === "cartOverlay") { closeCart(); return; }
   var rm = e.target.closest("[data-rm]");
-  if (rm) { cart.splice(+rm.getAttribute("data-rm"), 1); renderCart(); return; }
+  if (rm) { cart.splice(+rm.getAttribute("data-rm"), 1); saveCart(); renderCart(); return; }
   if (e.target.closest("#cartCheckout")) {
     closeCart();
     if (cart.length) selectVariant(cart[0].variantId, true);
-    else { var o = $("order"); if (o) o.scrollIntoView({ behavior: "smooth" }); }
+    else { var o = $("order"); if (o) o.scrollIntoView({ behavior: "smooth" }); else location.href = "index.html#order"; }
   }
+  if (e.target.closest("#toTop")) { window.scrollTo({ top: 0, behavior: "smooth" }); }
 });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCart(); });
 renderCart();
 
-/* ---- Order form (original logic, extended for variant) ---- */
-/* Guard: policy pages load this script but have no order form. */
+/* Back-to-top visibility */
+window.addEventListener("scroll", function () {
+  var b = $("toTop"); if (b) b.classList.toggle("show", window.scrollY > 400);
+}, { passive: true });
+
+/* ---- Track order ---- */
+(function () {
+  var f = $("trackForm"); if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = ($("trackInput").value || "").trim().toUpperCase();
+    var out = $("trackResult");
+    var ok = /^TM[A-Z0-9]+$/.test(v);
+    out.innerHTML = '<div class="notice"><b>' + (ok ? "অর্ডার নম্বর: " + v : "সঠিক অর্ডার নম্বর দিন (যেমন TM…)") + "</b>" +
+      "<p>এই মুহূর্তে অনলাইনে অর্ডারের অবস্থা দেখানো যাচ্ছে না — অর্ডার সংরক্ষণ শুরু হবে Apps Script endpoint সেট করার পর। " +
+      "আপনার অর্ডার কনফার্ম করতে আমাদের ফোন করুন (" + CONFIG.phone + ")।</p></div>";
+    out.hidden = false;
+  });
+})();
+
+/* ---- Order form (v1 logic, extended for variant) ---- */
 if ($("f")) {
 var area = function () { return document.querySelector("input[name=area]:checked").value; };
 function calc() {
@@ -187,13 +357,9 @@ function start() {
   dl.push({ event: "begin_checkout", ecommerce: { currency: CONFIG.currency, value: CONFIG.price * qty, items: item() } });
 }
 $("f").addEventListener("focusin", start);
-
-/* Hide sticky bar while the form is visible */
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && $("sticky") && $("order")) {
   new IntersectionObserver(function (e) { $("sticky").classList.toggle("off", e[0].isIntersecting); }).observe($("order"));
 }
-
-/* Phone normalisation + SHA-256 for enhanced conversions */
 function normPhone(v) { v = v.replace(/\D/g, ""); if (v.indexOf("880") === 0) v = v.slice(2); if (v[0] !== "0") v = "0" + v; return v; }
 function sha256(t) {
   if (!window.crypto || !crypto.subtle) return Promise.resolve("");
@@ -201,8 +367,6 @@ function sha256(t) {
     return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
   });
 }
-
-/* Submit */
 $("f").onsubmit = function (e) {
   e.preventDefault();
   var ph = normPhone($("p").value), m = "";
@@ -213,7 +377,6 @@ $("f").onsubmit = function (e) {
   else if (!size) m = "সাইজ সিলেক্ট করুন।";
   else if (store("last_" + ph) && Date.now() - +store("last_" + ph) < 600000) m = "এই নাম্বার থেকে একটু আগেই অর্ডার করা হয়েছে। প্রয়োজনে আমাদের কল করুন।";
   $("er").textContent = m; if (m) return;
-
   var go = $("go"); go.disabled = true; go.textContent = "অর্ডার হচ্ছে…";
   var d = CONFIG.delivery[area()], total = CONFIG.price * qty + d, id = "TM" + Date.now().toString(36).toUpperCase(), eid = uid();
   var order = Object.assign({
@@ -222,11 +385,9 @@ $("f").onsubmit = function (e) {
     note: $("o").value.trim(), product: selectedVariant.name, variant: selectedVariant.id, colour: selectedVariant.colour,
     sku: CONFIG.sku + "-" + selectedVariant.id, page: location.href.split("?")[0], ua: navigator.userAgent
   }, attr);
-
   var send = CONFIG.endpoint
     ? fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) })
     : (console.warn("CONFIG.endpoint is empty – order NOT saved:", order), Promise.resolve());
-
   send.then(function () { return sha256("+88" + ph); }).then(function (h) {
     store("last_" + ph, String(Date.now()));
     dl.push({ event: "purchase", event_id: eid, user_data: { sha256_phone_number: h },

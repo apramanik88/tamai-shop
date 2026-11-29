@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop by Categories – তামাই শপ</title>
+<meta name="description" content="তামাই শপের সব ক্যাটাগরি — প্যান্ট, শার্ট, জ্যাকেটসহ আরও অনেক কিছু।">
+<link rel="canonical" href="https://tamaishop.pages.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="index.html" aria-label="Tamai Shop – Home"><img src="assets/img/logo-horizontal.svg" alt="Tamai Shop – Shop With Trust" width="200" height="50"></a>
+  <form class="search" data-search-form role="search"><input type="search" name="q" placeholder="Search Product...." aria-label="Search Product"><button type="submit" aria-label="Search">⌕</button></form>
+  <div class="top-actions">
+    <a class="top-btn" href="track-order.html"><span>📍</span><span class="lbl">Track Your Order</span></a>
+    <a class="top-btn" data-tel href="tel:01XXXXXXXXX"><span>📞</span><span class="lbl" data-phone-text>01XXXXXXXXX</span></a>
+    <button class="top-btn cart-top" id="cartBtn" type="button" aria-label="Cart"><span>🛒</span><span class="cart-badge cart-count">০</span></button>
+  </div>
+</div></header>
+<nav class="sub" aria-label="Main menu"><div class="w"><a href="index.html"><span class="ic">⌂</span> Home</a><span class="sep">/</span><a href="categories.html" class="active"><span class="ic">▦</span> Categories</a><span class="sep">/</span><a href="shop.html"><span class="ic">🛍</span> Shop Product</a><span class="sep">/</span><a href="best-selling.html"><span class="ic">🔥</span> Best Selling</a><span class="sep">/</span><a href="flash-sale.html"><span class="ic">⚡</span> Flash Sale</a></div></nav>
+<main>
+<section class="cat-section"><div class="w">
+  <p class="explore">Explore</p>
+  <h2>Shop by Categories</h2>
+  <div class="rule"></div>
+  <p style="text-align:center;color:#5F6670">তামাই শপে এখন প্রিমিয়াম ট্রাউজার পাওয়া যাচ্ছে — PANT ট্যাপ করলে সব ট্রাউজার দেখতে পাবেন। অন্য ক্যাটাগরিগুলো শীঘ্রই আসছে।</p>
+  <div class="cat-grid" id="catGridFull"></div>
+</div></section>
+</main>
+<footer class="site" id="contact"><div class="w">
+  <div class="cols">
+    <div id="about">
+      <img src="assets/img/logo-stacked-reversed.svg" alt="Tamai Shop – Shop With Trust" width="180" height="131">
+      <p><strong>SHOP WITH TRUST</strong></p>
+      <p>Tamai Shop — premium trousers, made for everyday comfort. Cash on delivery across Bangladesh.</p>
+      <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>📍 ৬৯/এ, বড়বাগ, মিরপুর-২, ঢাকা-১২১৬, বাংলাদেশ</li>
+        <li>📞 <a data-tel href="#">01XXXXXXXXX</a></li>
+        <li>💬 <a data-wa href="#">হোয়াটসঅ্যাপে যোগাযোগ</a></li>
+        <li>🕐 প্রতিদিন সকাল ৯টা – রাত ৯টা</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Services &amp; Help</h3>
+      <ul><li><a href="returns.html">Refund and Returns Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="index.html#about">About Us</a></li><li><a href="track-order.html">Contact us</a></li></ul>
+    </div>
+    <div>
+      <h3>Join Us</h3>
+      <ul><li><a href="join.html">Become Our Local Partner (LLP)</a></li><li><a href="join.html">Supplier/Vendor Registration Form</a></li><li><a href="join.html">Customer Feedback</a></li><li><a href="join.html">Careers</a></li></ul>
+      <a class="btn orange block" href="join.html" style="margin-top:12px">📍 TAMAI SHOP OUTLETS</a>
+    </div>
+  </div>
+  <p class="pay-strip">Cash on Delivery &nbsp;•&nbsp; bKash &nbsp;•&nbsp; Nagad</p>
+  <p class="copy">© Copyright 2026 Tamai Shop — সর্বস্বত্ব সংরক্ষিত।</p>
+</div></footer>
+
+<div class="overlay" id="cartOverlay" hidden></div>
+<aside class="drawer" id="cartDrawer" hidden aria-label="Your Cart">
+  <header><h2>Your Cart</h2><button type="button" class="cart-btn" id="cartClose" aria-label="Close cart">✕</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer><div class="row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
+  <p class="okt">ডেলিভারি চার্জ অর্ডার ফর্মে যোগ হবে। পেমেন্ট: ক্যাশ অন ডেলিভারি।</p>
+  <button type="button" class="btn orange block" id="cartCheckout">Checkout — অর্ডার করুন</button></footer>
+</aside>
+<button type="button" class="float-cart" id="floatCart" aria-label="Open cart">🛒<span class="cart-badge cart-count">০</span></button>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>
